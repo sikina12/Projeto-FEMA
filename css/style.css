@@ -781,3 +781,157 @@ body {
     border-radius: 50%;
     object-fit: cover;
 }
+/* atalhos da FEMA */
+.atalhos-fema {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 94%;
+    margin: 24px auto;
+    gap: 12px;
+}
+
+.atalhos-fema a {
+    display: block;
+}
+
+.atalhos-fema img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 832 / 435;
+    object-fit: contain;
+    background: #f5f5f5;
+}
+
+.atalhos-fema a:hover img,
+.atalhos-fema a:focus-visible img {
+    outline: 3px solid #003b73;
+    outline-offset: -3px;
+    filter: brightness(0.95);
+}
+
+@media (max-width: 600px) {
+    .atalhos-fema {
+        grid-template-columns: 1fr;
+    }
+
+    .atalhos-fema a {
+        width: min(100%, 360px);
+        justify-self: center;
+    }
+}
+/* carrossel da FEMA */
+.carrossel-fema {
+    padding: clamp(40px, 7vw, 100px) 52px;
+    border-bottom: 10px solid #f4ae4a;
+    background:
+        linear-gradient(rgba(7, 34, 77, .88), rgba(0, 103, 201, .94)),
+        url("../img/femafachada.jpg") center / cover no-repeat,
+        #0958a4;
+}
+
+.carrossel-fema__area {
+    position: relative;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.carrossel-fema__fotos {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 32px) / 3);
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    list-style: none;
+}
+
+.carrossel-fema__card {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .75);
+    scroll-snap-align: start;
+}
+
+.carrossel-fema__card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.carrossel-fema__card::after {
+    content: "";
+    position: absolute;
+    inset: 30% 0 0;
+    background: linear-gradient(transparent, rgba(5, 19, 43, .92));
+}
+
+.carrossel-fema__card h2 {
+    position: absolute;
+    z-index: 1;
+    right: 18px;
+    bottom: 18px;
+    left: 18px;
+    margin: 0;
+    color: #fff;
+    font-size: clamp(18px, 2vw, 26px);
+}
+
+.carrossel-fema__seta {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: #f4ae4a;
+    color: #142d50;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.carrossel-fema__seta:hover {
+    background: #ffc777;
+}
+
+.carrossel-fema__seta:focus-visible,
+.carrossel-fema__fotos:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+.carrossel-fema__seta--anterior {
+    left: -24px;
+}
+
+.carrossel-fema__seta--proxima {
+    right: -24px;
+}
+
+@media (max-width: 900px) {
+    .carrossel-fema__fotos {
+        grid-auto-columns: calc((100% - 16px) / 2);
+    }
+}
+
+@media (max-width: 600px) {
+    .carrossel-fema {
+        padding-inline: 32px;
+    }
+
+    .carrossel-fema__fotos {
+        grid-auto-columns: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carrossel-fema__fotos {
+        scroll-behavior: auto;
+    }
+}

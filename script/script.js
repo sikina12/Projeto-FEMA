@@ -65,3 +65,33 @@ if (formularioInformacoes) {
             "Formulário de demonstração. Nenhum dado foi enviado.";
     });
 }
+
+// carrosel fema
+const fotosFema = document.querySelector("#fotos-fema");
+
+if (fotosFema) {
+    const area = fotosFema.closest(".carrossel-fema__area");
+    const anterior = area.querySelector(".carrossel-fema__seta--anterior");
+    const proxima = area.querySelector(".carrossel-fema__seta--proxima");
+
+    function moverFotos(direcao) {
+        const inicio = fotosFema.scrollLeft;
+        const fim = fotosFema.scrollWidth - fotosFema.clientWidth;
+        const [primeira, segunda] = fotosFema.children;
+        const passo = segunda.offsetLeft - primeira.offsetLeft;
+
+        if (direcao > 0 && inicio >= fim - 1) {
+            fotosFema.scrollTo({ left: 0 });
+        } else if (direcao < 0 && inicio <= 1) {
+            fotosFema.scrollTo({ left: fim });
+        } else {
+            fotosFema.scrollBy({ left: passo * direcao });
+        }
+    }
+
+    anterior.hidden = false;
+    proxima.hidden = false;
+
+    anterior.addEventListener("click", () => moverFotos(-1));
+    proxima.addEventListener("click", () => moverFotos(1));
+}
